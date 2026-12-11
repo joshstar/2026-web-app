@@ -1,202 +1,49 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-Hant">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="網站目前正在維護中，請稍後再回來。">
-  <meta name="robots" content="noindex">
-  <title>網站維護中｜Josh Chen</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-  <style>
-    :root {
-      color-scheme: light;
-      --ink: #112329;
-      --paper: #f4f5ef;
-      --paper-deep: #e6ebe2;
-      --text: #112329;
-      --muted: #587078;
-      --line: rgba(17, 35, 41, .14);
-      --accent: #b8f26b;
-      --accent-strong: #76c849;
-      --warm: #ee8962;
-    }
-
-    [data-theme="dark"] {
-      color-scheme: dark;
-      --paper: #112329;
-      --paper-deep: #182f34;
-      --text: #eff5e9;
-      --muted: #a5b9b6;
-      --line: rgba(239, 245, 233, .14);
-    }
-
-    * { box-sizing: border-box; }
-    body { min-height: 100vh; display: flex; flex-direction: column; margin: 0; color: var(--text); background: var(--paper); font-family: "Chiron GoRound TC", sans-serif; line-height: 1.7; transition: background .3s ease, color .3s ease; }
-    html[lang="en"] body { font-family: "Segoe UI", Arial, sans-serif; }
-    a { color: inherit; text-decoration: none; }
-    button { font: inherit; }
-    :focus-visible { outline: 3px solid var(--warm); outline-offset: 4px; }
-    .shell { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
-    .topbar { position: relative; z-index: 1; width: 100%; border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--paper) 84%, transparent); backdrop-filter: blur(18px); }
-    .nav { min-height: 76px; display: flex; justify-content: space-between; align-items: center; gap: 24px; }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: .04em; }
-    .brand-mark { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--accent); color: var(--ink); font-size: 13px; }
-    .nav-actions { display: flex; align-items: center; gap: 8px; }
-    .icon-button { width: 38px; height: 38px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; color: var(--text); background: transparent; cursor: pointer; }
-    .icon-button:hover { background: var(--paper-deep); }
-    .language-link { font-size: 13px; font-weight: 600; }
-    main { display: grid; flex: 1; align-items: center; overflow: hidden; }
-    .error-page { position: relative; display: grid; min-height: 570px; grid-template-columns: 1fr 1fr; align-items: center; gap: 64px; padding: 48px 0; }
-    .error-page::before { position: absolute; z-index: -1; top: 50%; left: -12vw; width: min(560px, 55vw); aspect-ratio: 1; transform: translateY(-50%); border-radius: 50%; background: var(--paper-deep); content: ""; }
-    .error-art { position: relative; display: grid; min-height: 390px; place-items: center; }
-    .orbit { position: absolute; display: block; border: 1px solid rgba(118, 200, 73, .38); border-radius: 50%; }
-    .orbit-outer { width: min(370px, 80vw); aspect-ratio: 1; box-shadow: 0 0 0 28px rgba(184, 242, 107, .06), 0 0 0 58px rgba(238, 137, 98, .04); }
-    .orbit-inner { width: min(275px, 62vw); aspect-ratio: 1; border-color: rgba(238, 137, 98, .42); }
-    .maintenance-mark { position: relative; color: var(--text); font-size: clamp(5rem, 15vw, 9rem); text-shadow: 8px 8px 0 var(--accent); }
-    .maintenance-badge { position: absolute; right: 8%; bottom: 17%; padding: 7px 12px; border: 1px solid var(--line); border-radius: 20px; background: var(--paper); color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .1em; }
-    .maintenance-badge::before { display: inline-block; width: 7px; height: 7px; margin-right: 7px; border-radius: 50%; background: var(--warm); content: ""; vertical-align: 1px; }
-    .error-copy { position: relative; z-index: 1; }
-    .eyebrow { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; color: var(--accent-strong); font-size: 13px; font-weight: 700; letter-spacing: .14em; }
-    .eyebrow::before { width: 32px; height: 2px; background: var(--accent-strong); content: ""; }
-    h1 { margin: 18px 0 20px; font-size: clamp(2.7rem, 6vw, 4.7rem); font-weight: 600; line-height: 1.12; letter-spacing: -.04em; }
-    h1 span span { color: var(--accent-strong); }
-    .lede { max-width: 470px; margin: 0 0 30px; color: var(--muted); font-size: 16px; }
-    footer { padding: 24px 0; background: var(--paper-deep); color: var(--muted); font-size: 12px; }
-    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
-
-    @media (max-width: 760px) {
-      .nav { min-height: 64px; }
-      .error-page { min-height: 0; grid-template-columns: 1fr; gap: 0; padding: 34px 0 72px; }
-      .error-page::before { top: 22%; left: -40vw; width: 90vw; }
-      .error-art { min-height: 300px; }
-      .orbit-outer { width: 270px; }
-      .orbit-inner { width: 200px; }
-      .maintenance-mark { font-size: clamp(6rem, 24vw, 8rem); }
-      .maintenance-badge { right: 10%; bottom: 14%; }
-      .error-copy { max-width: 560px; margin: 0 auto; }
-    }
-
-    @media (max-width: 540px) {
-      .shell { width: min(100% - 32px, 1120px); }
-      .error-page { padding-top: 16px; }
-      .error-art { min-height: 260px; }
-      .orbit-outer { width: 230px; }
-      .orbit-inner { width: 170px; }
-      .maintenance-badge { right: 3%; }
-      h1 { font-size: 2.75rem; }
-      .lede { font-size: 14px; }
-      .footer-inner { gap: 8px; font-size: 11px; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
-    }
-  </style>
-</head>
-<body>
-  <header class="topbar">
-    <div class="shell nav">
-      <a class="brand" href="index.html" aria-label="回到 Josh 個人首頁"><span class="brand-mark">JC</span><span>JOSH / IT OPS</span></a>
-      <div class="nav-actions">
-        <button class="icon-button language-link" id="languageToggle" type="button" aria-label="Switch to English">EN</button>
-        <button class="icon-button" id="themeToggle" type="button" aria-label="切換深色主題"><i class="fa-solid fa-moon" aria-hidden="true"></i></button>
-      </div>
-    </div>
-  </header>
-  <main class="shell">
-    <section class="error-page" aria-labelledby="maintenanceTitle">
-      <div class="error-art" aria-hidden="true">
-        <span class="orbit orbit-outer"></span>
-        <span class="orbit orbit-inner"></span>
-        <i class="maintenance-mark fa-solid fa-screwdriver-wrench"></i>
-        <span class="maintenance-badge">IN PROGRESS</span>
-      </div>
-      <div class="error-copy">
-        <p class="eyebrow">SYSTEM / MAINTENANCE</p>
-        <h1 id="maintenanceTitle">
-          <span lang="zh-Hant">網站維護中，<br><span>很快再回來。</span></span>
-          <span lang="en" hidden>We’ll be back<br><span>in a little while.</span></span>
-        </h1>
-        <p class="lede">
-          <span lang="zh-Hant">我們正在進行例行維護，網站暫時無法使用。請稍後再回來，感謝你的耐心等候。</span>
-          <span lang="en" hidden>We’re performing routine maintenance, so the site is temporarily unavailable. Please check back soon. Thanks for your patience.</span>
-        </p>
-      </div>
-    </section>
-  </main>
-  <footer><div class="shell footer-inner"><span>© 2026 Josh Chen</span><span>IT Infrastructure &amp; Security</span></div></footer>
-  <script>
-    const root = document.documentElement;
-    const themeToggle = document.getElementById('themeToggle');
-    const languageToggle = document.getElementById('languageToggle');
-    const description = document.querySelector('meta[name="description"]');
-    const translations = {
-      'zh-Hant': {
-        title: '網站維護中｜Josh Chen',
-        description: '網站目前正在維護中，請稍後再回來。',
-        language: 'EN',
-        languageLabel: 'Switch to English',
-        brandLabel: '回到 Josh 個人首頁'
-      },
-      en: {
-        title: 'Under Maintenance | Josh Chen',
-        description: 'This site is temporarily unavailable while maintenance is in progress. Please check back soon.',
-        language: '中',
-        languageLabel: '切換中文',
-        brandLabel: "Back to Josh's homepage"
-      }
-    };
-
-    function updateThemeIcon() {
-      const isDark = root.dataset.theme === 'dark';
-      const isEnglish = root.lang === 'en';
-      themeToggle.innerHTML = `<i class="fa-solid ${isDark ? 'fa-sun' : 'fa-moon'}" aria-hidden="true"></i>`;
-      themeToggle.setAttribute('aria-label', isEnglish
-        ? (isDark ? 'Switch to light theme' : 'Switch to dark theme')
-        : (isDark ? '切換淺色主題' : '切換深色主題'));
-    }
-
-    function updateLanguage() {
-      const language = root.lang === 'en' ? 'en' : 'zh-Hant';
-      const translation = translations[language];
-      document.title = translation.title;
-      description.content = translation.description;
-      languageToggle.textContent = translation.language;
-      languageToggle.setAttribute('aria-label', translation.languageLabel);
-      document.querySelector('.brand').setAttribute('aria-label', translation.brandLabel);
-      document.querySelectorAll('[lang="zh-Hant"], [lang="en"]').forEach((element) => {
-        element.hidden = element.lang !== language;
-      });
-      updateThemeIcon();
-    }
-
-    try {
-      if (localStorage.getItem('josh-theme') === 'dark') {
-        root.dataset.theme = 'dark';
-      }
-    } catch (error) {
-      console.warn('Theme preference could not be read from browser storage.', error);
-    }
-
-    updateLanguage();
-    languageToggle.addEventListener('click', () => {
-      root.lang = root.lang === 'en' ? 'zh-Hant' : 'en';
-      updateLanguage();
-    });
-
-    themeToggle.addEventListener('click', () => {
-      root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-      try {
-        localStorage.setItem('josh-theme', root.dataset.theme);
-      } catch (error) {
-        console.warn('Theme preference could not be saved to browser storage.', error);
-      }
-      updateThemeIcon();
-    });
-  </script>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta
+      name="description"
+      content="資訊平台的靜態示意預覽，所有姓名、分機、預約與系統資料均為虛構。"
+    />
+    <title>資訊平台｜示意預覽</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script defer src="./app.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#/">資訊平台</a>
+      <nav class="desktop-nav" aria-label="主導覽">
+        <a href="#/bookings" data-nav="bookings">會議室預約</a>
+        <a href="#/systems" data-nav="systems">常用系統</a>
+        <a href="#/extensions" data-nav="extensions">電話分機</a>
+        <a href="#/help" data-nav="help">協助</a>
+      </nav>
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobile-navigation"
+      >
+        選單
+      </button>
+    </header>
+    <nav id="mobile-navigation" class="mobile-nav" aria-label="行動版主導覽" hidden>
+      <a href="#/bookings" data-nav="bookings">會議室預約</a>
+      <a href="#/systems" data-nav="systems">常用系統</a>
+      <a href="#/extensions" data-nav="extensions">電話分機</a>
+      <a href="#/help" data-nav="help">協助</a>
+    </nav>
+    <main class="page-container">
+      <aside class="prototype-notice" role="note">
+        靜態示意預覽：所有姓名、分機、預約與系統資料均為虛構；此頁面不連接後端、不提供登入或寫入。
+      </aside>
+      <div id="app" aria-live="polite"></div>
+    </main>
+    <footer class="site-footer">
+      <a href="#/about">關於／隱私</a>
+    </footer>
+  </body>
 </html>
